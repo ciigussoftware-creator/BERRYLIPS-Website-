@@ -1,0 +1,154 @@
+.section {
+  --tile-width: clamp(280px, 34.75vw, 500px);
+  --tile-height: clamp(180px, 20.85vw, 300px);
+  --gap: 8px;
+  background: var(--chocolate);
+  padding-top: 20px;
+  overflow: hidden;
+}
+.rows {
+  display: grid;
+  gap: var(--gap);
+}
+.viewport {
+  overflow: hidden;
+  min-width: 0;
+}
+.track {
+  --loop-distance: calc(var(--items) * (var(--tile-width) + var(--gap)));
+  --offset: calc(var(--tile-width) * 0.72);
+  display: flex;
+  width: max-content;
+  animation: drift 65s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.section[data-playing="true"] .track {
+  animation-play-state: running;
+}
+.viewport:focus-within .track {
+  animation: none;
+  transform: none;
+}
+.reverse {
+  --offset: calc(var(--tile-width) * 0.38);
+  animation-direction: reverse;
+  animation-duration: 80s;
+}
+.group {
+  display: flex;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  flex-shrink: 0;
+}
+.photo {
+  position: relative;
+  width: var(--tile-width);
+  height: var(--tile-height);
+  padding: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--chocolate);
+  cursor: zoom-in;
+}
+.photo img {
+  object-fit: cover;
+  transition:
+    transform 0.6s ease,
+    filter 0.6s ease;
+  filter: brightness(0.88);
+}
+.photo:hover img {
+  transform: scale(1.035);
+  filter: brightness(1);
+}
+.photo:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: -6px;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 9px 24px;
+}
+.caption p {
+  color: #e5cfc8;
+  font-size: 9px;
+  line-height: 1.8;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+}
+.actions a,
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  color: var(--cream);
+  font-size: 10px;
+  padding: 0;
+}
+.actions a:hover,
+.pause:hover {
+  color: var(--pink);
+}
+.section a:focus-visible,
+.pause:focus-visible {
+  outline-color: var(--cream);
+}
+@keyframes drift {
+  from {
+    transform: translateX(calc(-1 * var(--offset)));
+  }
+  to {
+    transform: translateX(calc(-1 * var(--loop-distance) - var(--offset)));
+  }
+}
+@media (max-width: 760px) {
+  .section {
+    padding-top: 8px;
+    --gap: 6px;
+  }
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 12px 20px 8px;
+  }
+  .caption p {
+    font-size: 8px;
+  }
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .actions a,
+  .pause {
+    min-height: 44px;
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    transform: translateX(calc(-1 * var(--offset)));
+    will-change: auto;
+  }
+  .photo img {
+    transition: none;
+  }
+  .viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+}
