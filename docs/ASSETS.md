@@ -68,6 +68,10 @@ Each saved image is 1000 × 1000 with alpha transparency. The four WebP files to
 - `src/components/home/cafe-sketch.tsx`: six original café line drawings: cheesecake, waffle, milkshake, coffee cup, sundae and a decorative café storefront. Eight placements decorate the homepage story, menu, gathering, gallery, reviews and visit sections. Drawings use rose outlines and berry-red details, with blush strokes on the dark gallery background; all are hidden from assistive technology and cannot intercept pointer input. The storefront is decorative, not a drawing of the actual premises.
 - Lucide icons: supplied by `lucide-react`, ISC licence.
 
+## Developer credit
+
+- `public/images/brand/ciigus.webp`: Ciigus Software logo mark, supplied by the site's developer from [ciigus.com](https://www.ciigus.com/). Used in the footer credit; its name, link and logo path are set in `src/config/site.ts`.
+
 ## Fonts
 
 - Fraunces: SIL Open Font License 1.1, [project and licence](https://github.com/undercasetype/Fraunces).

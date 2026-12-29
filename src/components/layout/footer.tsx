@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Heart } from "lucide-react";
 import { site, navigation } from "@/config/site";
 import { Logo } from "@/components/shared/logo";
+import Image from "@/components/ui/image";
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -50,7 +51,11 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name} · Website concept
           </span>
           <span>
-            Made with a little <Heart size={12} aria-label="love" />
+            Made with a little <Heart size={12} aria-label="love" /> by
+            <a className="footer-credit" href={site.developer.url} target="_blank" rel="noopener">
+              <Image src={site.developer.logo} alt="" width={22} height={24} />
+              {site.developer.name}
+            </a>
           </span>
         </div>
         <p className="footer-disclosure">

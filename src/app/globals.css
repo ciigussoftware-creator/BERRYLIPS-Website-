@@ -1103,6 +1103,7 @@ button:disabled {
   border-top: 1px solid #ffffff24;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
   font-size: 9px;
   color: #c3b1a9;
@@ -1111,6 +1112,23 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.footer-credit img {
+  width: auto;
+  height: 24px;
+}
+.footer-credit:hover {
+  color: var(--pink);
 }
 .footer-disclosure {
   font-size: 9px;
@@ -2033,6 +2051,8 @@ button:disabled {
   .footer-bottom {
     font-size: 8px;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
   }
   .footer-disclosure {
     font-size: 8px;

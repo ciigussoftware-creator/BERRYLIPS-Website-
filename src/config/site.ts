@@ -16,6 +16,11 @@ export const site = {
   whatsappNumber: null as string | null,
   socials: [] as { name: string; url: string }[],
   logo: null as string | null,
+  developer: {
+    name: "Ciigus Software",
+    url: "https://www.ciigus.com/",
+    logo: "/images/brand/ciigus.webp",
+  },
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   verifiedBusiness: false,
