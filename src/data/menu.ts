@@ -1,147 +1,76 @@
 import type { MenuItem } from "@/types/menu";
-type ItemInput = [string, MenuItem["category"], number, string, string, boolean?];
+type ItemInput = [string, MenuItem["category"], number, string, string, string[]?];
+// One dish per photograph, so every picture on the menu matches its dish.
 const rows: ItemInput[] = [
   [
     "Strawberry Cheesecake",
-    "Cheesecakes",
+    "Desserts",
     1450,
     "cheesecake",
     "A creamy vanilla cheesecake, golden biscuit base and a generous ribbon of strawberry compote.",
+    ["Contains dairy"],
   ],
   [
     "Strawberry Waffle",
-    "Waffles",
+    "Desserts",
     1650,
     "waffle",
     "Golden Belgian waffle, juicy strawberries, softly whipped cream and a little berry magic.",
+    ["Contains dairy"],
   ],
   [
     "Strawberry Milkshake",
-    "Beverages",
+    "Drinks",
     1150,
     "milkshake",
     "A dreamy strawberry and vanilla shake, finished with whipped cream.",
+    ["Contains dairy"],
   ],
   [
     "Strawberry Ice Cream",
-    "Ice Cream",
+    "Desserts",
     850,
     "icecream",
     "Three pretty pink scoops, strawberry pieces and a light berry drizzle.",
-  ],
-  [
-    "Berry Bliss Bowl",
-    "Strawberry Specials",
-    1350,
-    "strawberries",
-    "A bowl of strawberries with vanilla cream and a sprinkle of biscuit crumble.",
+    ["Contains dairy"],
   ],
   [
     "Chocolate-dipped Strawberries",
-    "Strawberry Specials",
+    "Desserts",
     1250,
     "dipped",
-    "A proposed chocolate-dipped variation of our strawberry bowl.",
+    "Ripe strawberries dipped in glossy dark chocolate.",
   ],
   [
     "Strawberries & Cream",
-    "Strawberry Specials",
+    "Desserts",
     950,
     "strawberries",
-    "Simply strawberries and a cloud of softly whipped vanilla cream.",
-  ],
-  [
-    "Berry Crumble Cup",
-    "Strawberry Specials",
-    1100,
-    "cheesecake",
-    "Layers of strawberry compote, vanilla cream and golden biscuit crumble.",
-  ],
-  [
-    "Chocolate Berry Waffle",
-    "Waffles",
-    1750,
-    "waffle",
-    "Our sample waffle with a proposed chocolate sauce finish.",
-  ],
-  [
-    "Classic Cream Waffle",
-    "Waffles",
-    1250,
-    "waffle",
-    "A golden waffle with cream, strawberries and a dusting of icing sugar.",
-  ],
-  [
-    "Berry Double Waffle",
-    "Waffles",
-    2150,
-    "waffle",
-    "An extra generous strawberry waffle stack, made for sharing.",
-  ],
-  [
-    "Berry Swirl Cheesecake",
-    "Cheesecakes",
-    1550,
-    "cheesecake",
-    "Silky cheesecake with a strawberry swirl and a buttery crumb base.",
-  ],
-  [
-    "Cheesecake for Two",
-    "Cheesecakes",
-    2450,
-    "cheesecake",
-    "Two slices of strawberry cheesecake for a sweet little catch-up.",
-  ],
-  [
-    "Berry Sundae",
-    "Ice Cream",
-    1250,
-    "icecream",
-    "Strawberry ice cream, berry compote, cream and biscuit crumble.",
-  ],
-  [
-    "Little Berry Scoop",
-    "Ice Cream",
-    450,
-    "icecream",
-    "One scoop of strawberry ice cream. A little treat for any kind of day.",
-  ],
-  [
-    "Strawberry Float",
-    "Beverages",
-    1050,
-    "milkshake",
-    "A proposed strawberry soda float with a scoop of vanilla ice cream.",
-  ],
-  [
-    "Berry Cream Shake",
-    "Beverages",
-    1250,
-    "milkshake",
-    "A richer strawberry shake topped with an extra swirl of cream.",
+    "A generous bowl of strawberries with softly whipped vanilla cream on the side.",
+    ["Contains dairy"],
   ],
   [
     "Strawberry Cooler",
-    "Beverages",
+    "Drinks",
     850,
     "cooler",
-    "A proposed refreshing strawberry and lime drink over ice.",
+    "A refreshing strawberry and lime drink over ice.",
   ],
   [
     "Savoury Cheese Waffle",
     "Savouries",
     1450,
     "savoury",
-    "A proposed savoury waffle with melted cheese and a side salad.",
-    false,
+    "A golden savoury waffle with melted cheese, herbs and a side salad.",
+    ["Contains dairy"],
   ],
   [
     "Café Toastie",
     "Savouries",
     1100,
     "toastie",
-    "A proposed cheese and tomato toastie for a savoury pause.",
-    false,
+    "A toasted cheese and tomato sandwich with a little green salad.",
+    ["Contains dairy"],
   ],
 ];
 const alt: Record<string, string> = {
@@ -156,7 +85,7 @@ const alt: Record<string, string> = {
   toastie: "Concept photograph of a toasted cheese and tomato sandwich",
 };
 export const menu: MenuItem[] = rows.map(
-  ([name, category, price, image, description, available], i) => ({
+  ([name, category, price, image, description, dietaryTags = []], i) => ({
     id: `berry-${i + 1}`,
     name,
     slug: name
@@ -168,11 +97,8 @@ export const menu: MenuItem[] = rows.map(
     description,
     image: `/images/${image === "waffle" ? "hero/waffle" : `products/${image}`}.webp`,
     imageAlt: alt[image],
-    isAvailable: available !== false,
+    isAvailable: true,
     isFeatured: i < 4,
-    dietaryTags:
-      category === "Savouries"
-        ? ["Proposed recipe", "Dietary details pending"]
-        : ["Sample: vegetarian", "Contains dairy", "Recipe to be confirmed"],
+    dietaryTags,
   }),
 );

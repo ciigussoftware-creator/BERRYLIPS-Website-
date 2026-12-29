@@ -69,10 +69,14 @@ for (const route of routes) {
 
 test("menu filters, search, reset and product dialogs work", async ({ page }) => {
   await page.goto("/menu");
-  await expect(page.locator(".product-card")).toHaveCount(20);
-  await page.getByRole("button", { name: "Waffles", exact: true }).click();
-  await expect(page.locator(".product-card")).toHaveCount(4);
-  await expect(page.getByRole("button", { name: "Waffles", exact: true })).toHaveAttribute(
+  await expect(page.locator(".product-card")).toHaveCount(9);
+  const photos = await page
+    .locator(".product-card img")
+    .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  expect(new Set(photos).size).toBe(9);
+  await page.getByRole("button", { name: "Drinks", exact: true }).click();
+  await expect(page.locator(".product-card")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "Drinks", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -90,18 +94,18 @@ test("menu filters, search, reset and product dialogs work", async ({ page }) =>
     dialog.getByRole("heading", { name: "Strawberry Milkshake", exact: true }),
   ).toBeVisible();
   await expect(dialog).toContainText("LKR 1,150");
-  await expect(dialog).toContainText("Recipes and allergens must be confirmed");
+  await expect(dialog).toContainText("ask the café about ingredients and allergens");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await page.getByRole("searchbox").fill("no-such-berry-123");
   await expect(page.getByText("No bites found. Yet.")).toBeVisible();
   await page.getByRole("button", { name: "Explore everything" }).click();
-  await expect(page.locator(".product-card")).toHaveCount(20);
+  await expect(page.locator(".product-card")).toHaveCount(9);
   await page.getByRole("button", { name: "Savouries", exact: true }).click();
   await expect(page.locator(".product-card")).toHaveCount(2);
   await page.getByRole("button", { name: "View details of Savoury Cheese Waffle" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Not available in this demonstration menu");
+  await expect(page.getByRole("dialog")).toContainText("LKR 1,450");
   await page.getByRole("button", { name: "Close dialog" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -281,8 +285,8 @@ test("mobile menu and lightbox remain accessible and support swipe navigation", 
 test("home preview filters work and reduced motion preserves content", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Ice Cream", exact: true }).click();
-  await expect(page.locator(".menu-preview .product-card")).toHaveCount(3);
+  await page.getByRole("button", { name: "Savouries", exact: true }).click();
+  await expect(page.locator(".menu-preview .product-card")).toHaveCount(2);
   await expect(page.locator("h1")).toBeVisible();
   await page.locator(".menu-preview .product-image").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();

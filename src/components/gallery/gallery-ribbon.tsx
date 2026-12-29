@@ -83,7 +83,6 @@ export function GalleryRibbon() {
         ))}
       </div>
       <div className={styles.caption}>
-        <p>Original concept imagery · Not photographs of the café or its products.</p>
         <div className={styles.actions}>
           {!reduce && (
             <button

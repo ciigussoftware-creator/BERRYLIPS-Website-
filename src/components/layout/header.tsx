@@ -25,9 +25,7 @@ export function Header() {
   const order = site.orderUrl;
   return (
     <>
-      <div className="concept-bar">
-        A sweet little preview. <span>An unofficial {site.name} concept.</span>
-      </div>
+      <div className="concept-bar">An unofficial {site.name} website concept</div>
       <header
         className={`site-header ${home ? "site-header-home" : ""} ${scrolled ? "is-scrolled" : ""}`}
       >
@@ -51,7 +49,7 @@ export function Header() {
               </a>
             ) : (
               <Link className="header-cta" href="/menu">
-                {home ? "Explore menu" : "Something sweet?"} <ArrowUpRight size={15} />
+                View menu <ArrowUpRight size={15} />
               </Link>
             )}
             <button

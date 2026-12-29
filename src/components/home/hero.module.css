@@ -67,9 +67,9 @@
   gap: 13px;
   margin-bottom: 22px;
   color: var(--cream);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 450;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .eyebrow svg {
@@ -79,51 +79,45 @@
 .heading {
   color: var(--cream);
   font-size: clamp(3rem, 4.6vw, 4.65rem);
-  font-weight: 350;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 .heading em {
   color: var(--pink);
-  font-weight: 350;
 }
 .description {
   max-width: 425px;
   margin-top: 23px;
   color: var(--cream);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 350;
-  line-height: 1.85;
+  line-height: 1.7;
 }
 .links {
   display: flex;
   align-items: center;
-  gap: 32px;
-  margin-top: 19px;
-}
-.links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 44px;
-  padding-block: 8px;
-  border-bottom: 1px solid #fff8f080;
-  font-size: 11px;
-  color: var(--cream);
-  transition:
-    border-color 0.2s,
-    color 0.2s;
-}
-.links a:hover {
-  border-color: var(--pink);
-  color: var(--pink);
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
 }
 .links a svg {
   transition: transform 0.2s;
 }
 .links a:hover svg {
   transform: translate(2px, -2px);
+}
+.outlineButton,
+.outlineButton:hover {
+  background: #140c0959;
+  border-color: #fff8f0b3;
+}
+.outlineButton:hover {
+  background: #fff8f026;
+}
+.rating {
+  margin-top: 14px;
+  color: var(--cream);
 }
 .scrollLink {
   position: absolute;
@@ -133,18 +127,9 @@
   align-items: center;
   gap: 15px;
   min-height: 36px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--cream);
-}
-.disclosure {
-  position: absolute;
-  right: var(--gutter);
-  top: 145px;
-  color: var(--cream);
-  font-size: 8px;
-  letter-spacing: 0.04em;
-  writing-mode: vertical-rl;
 }
 .controls {
   position: absolute;
@@ -173,6 +158,7 @@
   height: 11px;
   background: var(--white);
   opacity: 0.28;
+  pointer-events: none;
 }
 .indicator[data-complete="true"] .tick,
 .indicator[aria-pressed="true"] .tick {
@@ -204,7 +190,7 @@
   opacity: 1;
   background: var(--chocolate);
   border: 1px solid var(--cream);
-  font-size: 11px;
+  font-size: 13px;
 }
 .hero a:focus-visible,
 .hero button:focus-visible {
@@ -257,13 +243,10 @@
   .description {
     max-width: 400px;
   }
-  .disclosure {
-    top: 135px;
-  }
 }
 @media (max-width: 760px) {
   .hero {
-    min-height: 560px;
+    min-height: 600px;
   }
   .content {
     left: var(--gutter);
@@ -276,7 +259,6 @@
     justify-content: center;
     gap: 10px;
     margin-bottom: 19px;
-    font-size: 8px;
     letter-spacing: 0.14em;
   }
   .eyebrow svg {
@@ -289,19 +271,20 @@
     letter-spacing: -0.045em;
   }
   .description {
-    max-width: 290px;
+    max-width: 320px;
     margin: 19px auto 0;
-    font-size: 10px;
     line-height: 1.85;
   }
   .links {
     justify-content: center;
-    gap: 26px;
-    margin-top: 15px;
+    gap: 10px;
   }
   .links a {
-    font-size: 10px;
-    gap: 20px;
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  .rating {
+    justify-content: center;
   }
   .controls {
     bottom: 38px;
@@ -314,14 +297,8 @@
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    font-size: 7px;
     gap: 9px;
     min-height: 30px;
-  }
-  .disclosure {
-    top: 134px;
-    right: 14px;
-    font-size: 7px;
   }
   .slide img {
     object-position: var(--mobile-image-position);
@@ -330,11 +307,37 @@
     background: linear-gradient(
       180deg,
       #140c09b3 0%,
-      #140c090d 25%,
-      #140c0926 40%,
-      #140c09b3 69%,
-      #140c09eb 100%
+      #140c091a 20%,
+      #140c0933 34%,
+      #140c09c7 56%,
+      #140c09f0 100%
     );
+  }
+}
+@media (max-width: 374px) {
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+  .heading {
+    font-size: 1.72rem;
+  }
+  .description {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .rating {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .rating svg {
+    width: 13px;
+  }
+  .links {
+    margin-top: 10px;
+  }
+  .links a svg {
+    display: none;
   }
 }
 @media (max-height: 700px) and (min-width: 761px) {

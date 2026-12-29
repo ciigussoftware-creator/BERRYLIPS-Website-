@@ -15,6 +15,8 @@ export const site = {
   orderUrl: null as string | null,
   whatsappNumber: null as string | null,
   socials: [] as { name: string; url: string }[],
+  // Seen on the café's Google Maps listing on 29 December 2026 (5.0 from 411 reviews). Re-check before launch.
+  googleRating: { score: "5.0", reviews: "400+" },
   logo: null as string | null,
   developer: {
     name: "Ciigus Software",
@@ -26,7 +28,7 @@ export const site = {
   verifiedBusiness: false,
   disclosure: "An unofficial website concept. Menu, prices and imagery are for demonstration only.",
   menuDisclosure:
-    "A taste of what could be. All dishes, prices, availability and dietary details below are illustrative, awaiting café approval.",
+    "Dishes and prices are examples. Please ask the café about ingredients and allergens.",
 };
 export const navigation = [
   { label: "Home", href: "/" },

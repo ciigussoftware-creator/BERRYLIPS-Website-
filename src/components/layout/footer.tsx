@@ -48,7 +48,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {site.name} · Website concept
+            © {new Date().getFullYear()} {site.name}
           </span>
           <span>
             Made with a little <Heart size={12} aria-label="love" /> by

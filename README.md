@@ -2,7 +2,7 @@
 
 A complete demonstration website for a strawberry-themed dessert café in Nugegoda, Sri Lanka. This is an independent design concept, not the business’s official website.
 
-Five editorial pages combine cream backgrounds, berry accents, original food imagery and an illustrated strawberry wordmark. The homepage below the hero now uses bold Proza Libre headings, Montserrat body type, Kaushan Script accents, botanical illustrations, overlapping photo frames and transparent dessert cutouts, inspired by the supplied Mr.Spring & Mrs.Fresh reference. The hero retains its existing Fraunces typography and photographic slideshow. The digital menu and gallery work without a backend, database or external image service.
+Five editorial pages combine cream backgrounds, berry accents, original food imagery and an illustrated strawberry wordmark. Every page uses bold Proza Libre headings, Montserrat body type and Kaushan Script accents. The homepage adds botanical illustrations, overlapping photo frames and transparent dessert cutouts, inspired by the supplied Mr.Spring & Mrs.Fresh reference. Fraunces is used only in the wordmark. Apart from the wordmark’s tagline, no text is smaller than 12px. The digital menu and gallery work without a backend, database or external image service.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ npm run format:check
 ## Included
 
 - `/`: full-screen photo slideshow with transparent navigation, illustrated welcome, overlapping story postcards, a single filterable sample-menu showcase with dessert cutouts, sharing-table composition, real-review destination, two full-width moving photo rows with a lightbox, and location section.
-- `/menu`: 20 typed sample items, seven category filters, live search, result counts, empty state and product dialogs with prices, availability and illustrative dietary details.
+- `/menu`: nine typed sample items, one per photograph, four category filters, live search, result counts, empty state and product dialogs with prices and dairy notes.
 - `/about`: concept storytelling, imagined café interior and dessert imagery.
 - `/gallery`: three categories plus All, an asymmetric grid, previous/next controls, arrow keys, Escape and swipe gestures.
 - `/contact`: supplied address, click-to-call number, precise Google Maps destination, optional map embed, ordering explanation and configurable contact options.
@@ -57,7 +57,7 @@ npm run format:check
 | `src/data/gallery.ts`                      | Gallery sources, descriptions, titles and categories                                     |
 | `src/data/hero.ts`                         | Hero slideshow order, descriptions and responsive photo crops                            |
 | `src/data/home.ts`                         | New homepage copy and cutout image mappings                                              |
-| `src/lib/home-fonts.ts`                    | Homepage display, body and handwritten font definitions                                  |
+| `src/lib/home-fonts.ts`                    | Display, body and handwritten font definitions                                           |
 | `src/components/home/post-hero.module.css` | Scoped below-hero design, colour and spacing tokens                                      |
 | `src/data/content.ts`                      | Hero, brand story and experience copy                                                    |
 | `src/app/globals.css`                      | Central colour, font and spacing tokens and responsive styles                            |
@@ -74,12 +74,12 @@ The home gallery uses the existing concept photographs in two continuous rows mo
 
 ## Sample content requiring client approval
 
-1. All 20 dishes, descriptions, prices, availability, recipes, dietary tags and allergen information. None is a verified café menu.
-2. All eighteen generated images, including four transparent dessert cutouts, the imagined interior and preparation scenes. These do not document the actual café, products, staff or processes. Some variations share representative concept images.
+1. All nine dishes, descriptions, prices, availability, recipes, dietary tags and allergen information. None is a verified café menu.
+2. All eighteen generated images, including four transparent dessert cutouts, the imagined interior and preparation scenes. These do not document the actual café, products, staff or processes.
 3. The original wordmark, colour system, tone, promotional copy and brand positioning.
 4. Address, phone and Maps destination: supplied in the brief, to be reconfirmed by the client before publication.
 5. Actual hours, ordering destination, verified WhatsApp number and authorised social profiles, if wanted.
-6. Any future testimonials and their reuse permissions. No fabricated reviews or ratings are included.
+6. Any future testimonials and their reuse permissions. No fabricated reviews or ratings are included. The Google score in `site.googleRating` was read from the café’s Google Maps listing on 29 December 2026 (5.0 from 411 reviews, shown as “400+”); re-check it before launch.
 7. Production domain, SEO descriptions, structured business data and final legal/copyright text.
 
 No orders or payments are accepted. No fake contact form is included. The café has not been contacted. This repository includes a GitHub Pages deployment workflow for the public concept site.

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Image from "@/components/ui/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
-import { ArrowUpRight, Search, X, Leaf, UtensilsCrossed } from "lucide-react";
+import { ArrowUpRight, Search, X, Info, UtensilsCrossed } from "lucide-react";
 import { menu } from "@/data/menu";
 import { homeCutouts } from "@/data/home";
 import { categories, type Category, type MenuItem } from "@/types/menu";
@@ -75,7 +75,7 @@ export function MenuExplorer({
               <span>
                 {filtered.length} little temptations{category !== "All" ? ` · ${category}` : ""}
               </span>
-              <span>Sample menu · Prices in LKR</span>
+              <span>Prices in LKR</span>
             </div>
           )}
         </>
@@ -111,13 +111,11 @@ export function MenuExplorer({
                   fill
                   sizes="(max-width: 560px) 90vw, (max-width: 1000px) 45vw, 25vw"
                 />
-                <span className="image-label">
-                  {!item.isAvailable
-                    ? "Coming to the concept"
-                    : item.isFeatured
-                      ? "A berry favourite"
-                      : "Sample creation"}
-                </span>
+                {(!item.isAvailable || item.isFeatured) && (
+                  <span className="image-label">
+                    {item.isAvailable ? "A berry favourite" : "Currently unavailable"}
+                  </span>
+                )}
                 <span className="product-open">
                   <ArrowUpRight size={22} />
                 </span>
@@ -141,7 +139,7 @@ export function MenuExplorer({
         <div className="empty-state">
           <UtensilsCrossed size={32} />
           <h3>No bites found. Yet.</h3>
-          <p>Try another word, or discover the whole sample menu.</p>
+          <p>Try another word, or discover the whole menu.</p>
           <button
             className="button"
             onClick={() => {
@@ -168,32 +166,26 @@ export function MenuExplorer({
             />
           </div>
           <div className="detail-copy">
-            <p className="eyebrow">{selected.category} · Sample creation</p>
+            <p className="eyebrow">{selected.category}</p>
             <h2>{selected.name}</h2>
             <p className="detail-price">
               {formatPrice(selected.price)}
-              <span>Illustrative price</span>
+              <span>Sample price</span>
             </p>
             <p>{selected.description}</p>
-            <div className="dietary-tags">
-              {selected.dietaryTags.map((tag) => (
-                <span key={tag}>
-                  <Leaf size={12} />
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <p className="availability">
-              {selected.isAvailable
-                ? "Available in this demonstration menu"
-                : "Not available in this demonstration menu"}
-            </p>
+            {selected.dietaryTags.length > 0 && (
+              <div className="dietary-tags">
+                {selected.dietaryTags.map((tag) => (
+                  <span key={tag}>
+                    <Info size={13} aria-hidden="true" />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            {!selected.isAvailable && <p className="availability">Currently unavailable</p>}
             <div className="detail-notice">
-              <strong>Just a little taste of the concept.</strong>
-              <p>
-                {site.menuDisclosure} Photographs represent the concept and may show a related dish.
-                Recipes and allergens must be confirmed with the café.
-              </p>
+              <p>{site.menuDisclosure}</p>
             </div>
             <a className="text-link" href={site.phoneHref}>
               Ask the café a question <ArrowUpRight size={15} />

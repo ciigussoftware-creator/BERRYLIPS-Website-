@@ -44,7 +44,7 @@ export function GalleryLightbox({
 
   if (!selected) return null;
   return (
-    <Modal label="Concept photo gallery" onClose={onClose} className="lightbox">
+    <Modal label="Photo gallery" onClose={onClose} className="lightbox">
       <div
         className="lightbox-image"
         onTouchStart={(event) => {
@@ -84,7 +84,7 @@ export function GalleryLightbox({
         <div aria-live="polite">
           <h2>{selected.title}</h2>
           <p>
-            Concept imagery · {index + 1} / {items.length}
+            {index + 1} / {items.length}
           </p>
         </div>
         <div className="lightbox-controls">

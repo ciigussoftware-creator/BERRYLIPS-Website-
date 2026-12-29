@@ -1,18 +1,15 @@
 export const home = {
   welcome: {
     eyebrow: "Your sweet little escape in Nugegoda",
-    body: "A catch-up over waffles. A quiet afternoon with cheesecake. A strawberry milkshake, just because. This BERRYLIPS concept is a little celebration of the moments that make a day feel lovely.",
-    footnote: "A café concept, imagined with a little berry happiness.",
+    body: "A catch-up over waffles. A quiet afternoon with cheesecake. A strawberry milkshake, just because. BERRYLIPS is a little celebration of the moments that make a day feel lovely.",
   },
   story: {
     body: "Golden waffles, clouds of cream and the prettiest pink sips. Our vision is simple: strawberry-inspired treats, a welcoming little space and a reason to slow down and enjoy.",
     second: "Bring a friend. Find your favourite. Make a little room for something sweet.",
   },
   favourites: {
-    description:
-      "From golden waffles to pretty pink sips. Find your favourite little treat in our sample menu.",
-    disclosure:
-      "Sample creations, illustrative prices and original concept imagery. Actual café offerings may differ.",
+    description: "From golden waffles to pretty pink sips. Find your favourite little treat.",
+    disclosure: "Sample menu and prices.",
   },
   visit: {
     body: "Planning a catch-up, a celebration or a lovely little detour? Find BERRYLIPS in Nugegoda, or call the café to confirm today’s menu and opening hours.",

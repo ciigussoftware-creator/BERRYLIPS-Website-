@@ -57,8 +57,7 @@ export function GalleryGrid() {
         </AnimatePresence>
       </motion.div>
       <p className="image-disclosure">
-        A visual moodboard. All images are original concept imagery, not photographs of BERRYLIPS or
-        its products.
+        Illustrative images, not photographs of the café or its products.
       </p>
       {selectedId && (
         <GalleryLightbox

@@ -6,6 +6,7 @@ import { Berry } from "@/components/shared/berry";
 import { MenuExplorer } from "@/components/menu/menu-explorer";
 import { GalleryRibbon } from "@/components/gallery/gallery-ribbon";
 import { LocationMap } from "@/components/shared/location-map";
+import { GoogleRating } from "@/components/shared/google-rating";
 import { site, testimonials } from "@/config/site";
 import { home } from "@/data/home";
 import { Botanical } from "./botanical";
@@ -14,7 +15,7 @@ import styles from "./post-hero.module.css";
 
 export function PostHero() {
   return (
-    <div className={styles.body} data-home-style="playful">
+    <div className={styles.body} data-testid="home-sections">
       <section className={styles.welcome} aria-labelledby="welcome-heading">
         <div className="container">
           <Reveal className={styles.welcomeCopy}>
@@ -35,11 +36,12 @@ export function PostHero() {
               NUGEGODA
               <br />
               <strong>
-                A LITTLE BERRY
+                A LITTLE
+                <br />
+                BERRY
                 <br />
                 HAPPINESS
               </strong>
-              <small>A café concept</small>
             </span>
           </div>
         </div>
@@ -57,7 +59,7 @@ export function PostHero() {
                   sizes="(max-width: 760px) 65vw, 30vw"
                 />
               </div>
-              <figcaption>Little details. Lovely moments.</figcaption>
+              <figcaption>Little details.</figcaption>
             </figure>
             <figure className={`${styles.postcard} ${styles.postcardTwo}`}>
               <div>
@@ -68,10 +70,9 @@ export function PostHero() {
                   sizes="(max-width: 760px) 60vw, 25vw"
                 />
               </div>
-              <figcaption>Your next sweet little stop.</figcaption>
+              <figcaption>Your next sweet stop.</figcaption>
             </figure>
             <Berry className={styles.postcardBerry} outline />
-            <span className={styles.photoNote}>Original concept imagery</span>
           </Reveal>
           <Reveal className={styles.storyCopy}>
             <p className={styles.kicker}>Strawberry state of mind</p>
@@ -127,7 +128,9 @@ export function PostHero() {
 
       <section className={styles.gather} aria-labelledby="gather-heading">
         <Reveal className={styles.centerHeading}>
-          <p className={styles.kicker}>For catch-ups, celebrations & just-becauses</p>
+          <p className={styles.kicker}>
+            For catch-ups, celebrations & <span className={styles.nowrap}>just-becauses</span>
+          </p>
           <h2 id="gather-heading">
             Gather ’round.
             <br />
@@ -203,13 +206,15 @@ export function PostHero() {
                 </figure>
               ))
             ) : (
-              <p>
-                The best stories come from the people who stop by. See what customers say about
-                BERRYLIPS on Google Maps.
-              </p>
+              <>
+                <GoogleRating large />
+                <p>
+                  The best stories come from the people who stop by. Read what they have to say.
+                </p>
+              </>
             )}
             <Button href={site.mapsUrl} external secondary>
-              See what our customers say
+              Read the reviews
             </Button>
           </div>
           <Heart className={styles.reviewHeart} size={34} strokeWidth={1.2} />

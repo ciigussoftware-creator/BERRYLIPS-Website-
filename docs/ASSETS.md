@@ -75,11 +75,10 @@ Each saved image is 1000 × 1000 with alpha transparency. The four WebP files to
 ## Fonts
 
 - Fraunces: SIL Open Font License 1.1, [project and licence](https://github.com/undercasetype/Fraunces).
-- DM Sans: SIL Open Font License 1.1, [Google Fonts source and licence](https://github.com/google/fonts/tree/main/ofl/dmsans).
 - Proza Libre: SIL Open Font License 1.1, [Google Fonts source and licence](https://github.com/google/fonts/tree/main/ofl/prozalibre). Used for the new bold headings; this family is also used by the supplied reference.
 - Montserrat: SIL Open Font License 1.1, [Google Fonts source and licence](https://github.com/google/fonts/tree/main/ofl/montserrat). A geometric body-text alternative to the reference's Metropolis.
 - Kaushan Script: SIL Open Font License 1.1, [Google Fonts source and licence](https://github.com/google/fonts/tree/main/ofl/kaushanscript). A brush-script alternative to the reference's Savannah Script.
 
 Fonts are downloaded and self-hosted by Next.js. The app does not require runtime browser requests to the Google Fonts service.
 
-The original licence texts are included under `public/fonts/licenses/`. The new display, body and script families are defined in `src/lib/home-fonts.ts` and applied to the below-hero home content and home footer. Existing hero and inner-page typography is preserved.
+The original licence texts are included under `public/fonts/licenses/`. The new display, body and script families are defined in `src/lib/home-fonts.ts` and applied to every page. Fraunces is kept for the BERRYLIPS wordmark only.

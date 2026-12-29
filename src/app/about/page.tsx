@@ -31,17 +31,13 @@ export default function AboutPage() {
             priority
             sizes="90vw"
           />
-          <span>A space imagined for sweet little moments · Concept imagery</span>
+          <span>A space for sweet little moments</span>
         </Reveal>
         <div className="about-manifesto">
-          <p className="eyebrow">The feeling behind the concept</p>
+          <p className="eyebrow">The feeling behind it all</p>
           <Reveal>
             <h2>{copy.about.intro}</h2>
             <p>{copy.about.body}</p>
-            <p className="small-copy">
-              This is an independent creative vision, not a verified account of the café’s history,
-              interior or practices.
-            </p>
           </Reveal>
         </div>
       </section>

@@ -1,12 +1,4 @@
-export const categories = [
-  "All",
-  "Strawberry Specials",
-  "Waffles",
-  "Cheesecakes",
-  "Ice Cream",
-  "Beverages",
-  "Savouries",
-] as const;
+export const categories = ["All", "Desserts", "Drinks", "Savouries"] as const;
 export type Category = (typeof categories)[number];
 export interface MenuItem {
   id: string;

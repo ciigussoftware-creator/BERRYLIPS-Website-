@@ -1,8 +1,7 @@
 export const copy = {
   hero: {
-    eyebrow: "Strawberry dessert café · Nugegoda",
-    description:
-      "Discover strawberry-inspired desserts, indulgent treats and refreshing drinks, all in one sweet little corner of Nugegoda.",
+    eyebrow: "Dessert café · Nugegoda",
+    description: "Strawberry-inspired desserts, golden waffles and refreshing drinks in Nugegoda.",
   },
   story: {
     eyebrow: "Sweet at heart",
@@ -14,7 +13,7 @@ export const copy = {
   about: {
     intro:
       "Life is sweeter when we slow down, share a little something, and make the ordinary feel special.",
-    body: "This BERRYLIPS concept celebrates that feeling. An inviting corner of Nugegoda, imagined around strawberry-inspired treats and the simple pleasure of spending time together.",
+    body: "BERRYLIPS celebrates that feeling. An inviting corner of Nugegoda, made for strawberry-inspired treats and the simple pleasure of spending time together.",
     experience:
       "Think golden waffles, soft clouds of cream, pretty pink milkshakes and conversations that linger. A place in your day for the things that make you smile.",
   },

@@ -48,8 +48,8 @@ test("exported client navigation, filters, dialogs and gallery work below the re
     .getByRole("link", { name: "Menu", exact: true })
     .click();
   await expect(page).toHaveURL(new RegExp(`${prefix}/menu/$`));
-  await page.getByRole("button", { name: "Waffles", exact: true }).click();
-  await expect(page.locator(".product-card")).toHaveCount(4);
+  await page.getByRole("button", { name: "Desserts", exact: true }).click();
+  await expect(page.locator(".product-card")).toHaveCount(5);
   await page
     .getByRole("button", { name: "View details of Strawberry Waffle", exact: true })
     .click();

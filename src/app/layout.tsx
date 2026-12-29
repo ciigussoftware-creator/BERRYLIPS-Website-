@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { site } from "@/config/site";
 import { BusinessSchema } from "@/components/shared/business-schema";
 import { playfulHeading, playfulBody, playfulScript } from "@/lib/home-fonts";
 import "./globals.css";
-const heading = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-  style: ["normal", "italic"],
-});
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Fraunces is kept for the BERRYLIPS wordmark only.
+const logo = Fraunces({ subsets: ["latin"], variable: "--font-logo", display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "BERRYLIPS — A Little Berry Happiness", template: "%s | BERRYLIPS" },
@@ -41,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${heading.variable} ${body.variable} ${playfulHeading.variable} ${playfulBody.variable} ${playfulScript.variable}`}
+      className={`${logo.variable} ${playfulHeading.variable} ${playfulBody.variable} ${playfulScript.variable}`}
     >
       <body>
         <a className="skip-link" href="#main-content">

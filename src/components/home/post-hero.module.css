@@ -1,53 +1,31 @@
 .body {
-  --home-ink: #632437;
+  --home-ink: var(--chocolate);
   --home-sketch: #ac5368;
   --sketch-accent: var(--berry);
   --home-paper: #fff8f0;
-  --font-body: var(--font-playful-body);
-  --font-heading: var(--font-playful-heading);
-  --chocolate: var(--home-ink);
   color: var(--home-ink);
   background: var(--home-paper);
-  font-family: var(--font-playful-body), sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   overflow: hidden;
-}
-.body h2,
-.body h3 {
-  font-family: var(--font-playful-heading), sans-serif;
-  font-weight: 700;
 }
 .body h2 {
   font-size: clamp(2.45rem, 4.35vw, 4.2rem);
   letter-spacing: -0.045em;
   line-height: 1.13;
 }
-.body h2 em {
-  font-family: var(--font-playful-script), cursive;
-  font-size: 1.2em;
-  font-weight: 400;
-  font-style: normal;
-  color: var(--berry);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  padding-right: 0.1em;
-}
+/* Dialogs opened from the home page keep their own heading sizes. */
 .body :global(.detail-copy h2) {
   font-size: 32px;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
 }
 .body :global(.lightbox-bottom h2) {
   font-size: 22px;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
 }
 .body p {
   color: #71544f;
 }
 .kicker {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -56,26 +34,8 @@
 .body .kicker {
   color: var(--home-ink);
 }
-.body :global(.button) {
-  font-family: var(--font-playful-body), sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  border-radius: 2px;
-  padding: 14px 22px;
-  min-height: 48px;
-  gap: 18px;
-}
-.body :global(.button-secondary) {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: var(--home-ink);
-}
-.body :global(.button-secondary:hover) {
-  background: var(--home-ink);
-  border-color: var(--home-ink);
-  color: var(--cream);
+.nowrap {
+  white-space: nowrap;
 }
 .welcome {
   position: relative;
@@ -93,7 +53,7 @@
 }
 .welcomeCopy > p:not(.kicker) {
   max-width: 495px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
   margin-top: 29px;
 }
@@ -124,8 +84,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 140px;
-  height: 140px;
+  width: 158px;
+  height: 158px;
   border: 1px solid var(--berry);
   outline: 1px dashed var(--berry);
   outline-offset: 5px;
@@ -143,21 +103,15 @@
   margin-bottom: 8px;
 }
 .welcomeStamp > span {
-  font-size: 7px;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
 }
 .welcomeStamp strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   margin-top: 4px;
-}
-.welcomeStamp small {
-  display: block;
-  font-size: 6px;
-  letter-spacing: 0.04em;
-  margin-top: 5px;
 }
 .story {
   padding-block: 5px 100px;
@@ -206,6 +160,10 @@
   left: 3%;
   transform: rotate(-8deg);
 }
+.postcardOne figcaption {
+  text-align: left;
+  padding-left: 12px;
+}
 .postcardTwo {
   width: 58%;
   height: 67%;
@@ -222,27 +180,19 @@
   left: 8%;
   transform: rotate(-15deg);
 }
-.photoNote {
-  position: absolute;
-  bottom: -30px;
-  left: 12%;
-  color: #71544f;
-  font-size: 8px;
-  letter-spacing: 0.04em;
-}
 .storyCopy {
   text-align: center;
 }
 .storyCopy h2 {
   font-size: clamp(2.9rem, 4.5vw, 4.3rem);
-  line-height: 1.04;
+  line-height: 1.12;
 }
 .storyCopy h2 em {
-  line-height: 1.1;
+  line-height: 1.2;
 }
 .storyCopy > p:not(.kicker) {
   max-width: 420px;
-  font-size: 14px;
+  font-size: 16px;
   margin: 28px auto 0;
   line-height: 1.9;
 }
@@ -318,7 +268,7 @@
 }
 .sectionTop > div > p:not(.kicker) {
   max-width: 520px;
-  font-size: 14px;
+  font-size: 16px;
   margin-top: 22px;
 }
 .menuSketches {
@@ -358,7 +308,7 @@
 }
 .menuShowcase :global(.category-list button) {
   font-family: var(--font-playful-body), sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--home-ink);
 }
@@ -404,13 +354,13 @@
 .menuShowcase :global(.product-meta) {
   grid-column: 2;
   flex-direction: column;
-  font-size: 10px;
+  font-size: 13px;
   gap: 4px;
   margin-top: 0;
   color: #71544f;
 }
 .menuShowcase :global(.product-meta > span:last-child) {
-  font-size: 12px;
+  font-size: 14px;
 }
 .menuShowcase :global(.product-card h3) {
   grid-column: 2;
@@ -420,28 +370,24 @@
 }
 .menuShowcase :global(.product-card > p) {
   grid-column: 2;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   margin-top: 12px;
 }
 .menuShowcase :global(.product-details) {
   grid-column: 2;
   justify-self: start;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--home-ink);
   margin-top: 8px;
 }
 .disclosure {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.8;
 }
 .body p.disclosure {
   color: #71544f;
   max-width: 520px;
-}
-.body :global(.product-meta),
-.body :global(.product-details) {
-  font-family: var(--font-playful-body), sans-serif;
 }
 .menuBottom {
   display: flex;
@@ -597,12 +543,15 @@
   position: relative;
 }
 .reviewsGrid > div:nth-child(2) > p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
   max-width: 450px;
 }
 .reviewsGrid :global(.button) {
   margin-top: 24px;
+}
+.reviewsGrid > div:nth-child(2) > a + p {
+  margin-top: 14px;
 }
 .reviewSketch {
   display: block;
@@ -629,7 +578,7 @@
 }
 .reviews figcaption {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .visit {
   padding-block: 75px 115px;
@@ -664,7 +613,7 @@
 }
 .visitCopy > p {
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
   max-width: 450px;
 }
@@ -672,7 +621,7 @@
   display: flex;
   align-items: flex-start;
   gap: 15px;
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 20px;
   max-width: 420px;
 }
@@ -686,7 +635,7 @@
   color: #71544f;
 }
 .contactLine p {
-  font-size: 11px;
+  font-size: 14px;
 }
 .contactLine a {
   color: var(--home-ink);
@@ -702,16 +651,8 @@
 .visit :global(.map-heading) {
   background: #fbf0e7;
 }
-.visit :global(.location-pin > div) {
-  font-family: var(--font-playful-heading), sans-serif;
-  font-size: 18px;
-}
-.visit :global(.location-pin small) {
-  font-family: var(--font-playful-body), sans-serif;
-  font-size: 8px;
-}
 .visit :global(.map-caption) {
-  font-size: 8px;
+  font-size: 12px;
 }
 .visitBotanical {
   position: absolute;
@@ -784,8 +725,8 @@
     opacity: 0.7;
   }
   .welcomeStamp {
-    width: 120px;
-    height: 120px;
+    width: 144px;
+    height: 144px;
     right: 7%;
     top: 360px;
   }
@@ -798,9 +739,6 @@
   .storyCopy h2 {
     font-size: 3.2rem;
   }
-  .postcard figcaption {
-    font-size: 13px;
-  }
   .sharingTable {
     height: 400px;
   }
@@ -808,9 +746,6 @@
 @media (max-width: 900px) {
   .welcomeCopy h2 {
     font-size: 2.7rem;
-  }
-  .welcomeCopy > p:not(.kicker) {
-    font-size: 12px;
   }
   .welcomeBotanical {
     right: -160px;
@@ -824,9 +759,6 @@
   }
   .storyCopy h2 {
     font-size: 2.9rem;
-  }
-  .storyCopy > p:not(.kicker) {
-    font-size: 12px;
   }
   .visitGrid {
     gap: 6%;
@@ -863,23 +795,10 @@
   .storySketchNote > span {
     font-size: 21px;
   }
-  .body {
-    font-size: 13px;
-  }
   .body h2 {
     font-size: clamp(2.3rem, 6.7vw, 3.3rem);
   }
-  .body h2 em {
-    font-size: 1.16em;
-  }
-  .body :global(.button) {
-    font-size: 9px;
-    padding: 13px 18px;
-    gap: 13px;
-    min-height: 46px;
-  }
   .kicker {
-    font-size: 8px;
     letter-spacing: 0.1em;
     margin-bottom: 17px;
   }
@@ -896,7 +815,6 @@
     max-width: 550px;
   }
   .welcomeCopy > p:not(.kicker) {
-    font-size: 13px;
     max-width: 450px;
     margin-top: 24px;
   }
@@ -920,8 +838,8 @@
     opacity: 0.85;
   }
   .welcomeStamp {
-    width: 104px;
-    height: 104px;
+    width: 140px;
+    height: 140px;
     top: auto;
     bottom: 45px;
     right: auto;
@@ -931,15 +849,6 @@
     width: 18px;
     height: 22px;
     margin-bottom: 4px;
-  }
-  .welcomeStamp > span {
-    font-size: 6px;
-  }
-  .welcomeStamp strong {
-    font-size: 8px;
-  }
-  .welcomeStamp small {
-    font-size: 5px;
   }
   .story {
     padding-block: 25px 55px;
@@ -966,17 +875,11 @@
     bottom: 0;
     left: 4%;
   }
-  .photoNote {
-    left: 4%;
-    bottom: -30px;
-    font-size: 8px;
-  }
   .storyCopy h2 {
     font-size: 3.25rem;
   }
   .storyCopy > p:not(.kicker) {
     max-width: 420px;
-    font-size: 13px;
     margin-top: 23px;
   }
   .storyCopy > p:not(.kicker) + p {
@@ -986,14 +889,10 @@
     margin-top: 25px;
     gap: 12px;
   }
-  .disclosure {
-    font-size: 8px;
-  }
   .body .centerHeading h2 {
     font-size: clamp(2.2rem, 6.8vw, 3.2rem);
   }
   .centerHeading .kicker {
-    font-size: 8px;
     margin-bottom: 19px;
   }
   .gather {
@@ -1062,7 +961,6 @@
     gap: 28px;
   }
   .reviewsGrid > div:nth-child(2) > p {
-    font-size: 13px;
     max-width: 420px;
   }
   .reviewHeart {
@@ -1082,16 +980,11 @@
     font-size: 19px;
   }
   .visitCopy > p {
-    font-size: 13px;
     margin-top: 17px;
   }
   .contactLine {
-    font-size: 11px;
     gap: 12px;
     margin-top: 20px;
-  }
-  .contactLine p {
-    font-size: 10px;
   }
   .visitBotanical {
     width: 310px;
@@ -1105,9 +998,6 @@
   .postcards {
     height: 410px;
     width: 96%;
-  }
-  .postcard figcaption {
-    font-size: 12px;
   }
   .storyCopy h2 {
     font-size: 3rem;
@@ -1131,9 +1021,6 @@
   .welcomeCopy h2 {
     font-size: 2.15rem;
   }
-  .welcomeCopy > p:not(.kicker) {
-    font-size: 12px;
-  }
   .welcomeBotanical {
     height: 280px;
     width: 310px;
@@ -1144,9 +1031,6 @@
   }
   .postcard {
     padding: 8px 8px 5px;
-  }
-  .postcard figcaption {
-    font-size: 10px;
   }
   .postcard > div {
     height: calc(100% - 27px);
@@ -1201,7 +1085,6 @@
     font-size: clamp(2.4rem, 7.5vw, 3.4rem);
   }
   .sectionTop > div > p:not(.kicker) {
-    font-size: 13px;
     margin-top: 20px;
   }
   .menuShowcase :global(.menu-toolbar) {
@@ -1211,7 +1094,6 @@
     gap: 5px;
   }
   .menuShowcase :global(.category-list button) {
-    font-size: 10px;
     padding: 9px 11px;
   }
   .menuShowcase :global(.product-grid) {
@@ -1223,21 +1105,11 @@
   }
   .menuShowcase :global(.product-meta) {
     flex-direction: column;
-    font-size: 9px;
-  }
-  .menuShowcase :global(.product-meta > span:last-child) {
-    font-size: 11px;
-  }
-  .menuShowcase :global(.product-card > p) {
-    font-size: 11px;
   }
   .menuBottom {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-  }
-  .disclosure {
-    font-size: 9px;
   }
 }
 @media (max-width: 430px) {
@@ -1250,9 +1122,6 @@
   }
   .menuShowcase :global(.product-meta) {
     flex-direction: row;
-  }
-  .menuShowcase :global(.product-card > p) {
-    font-size: 12px;
   }
 }
 

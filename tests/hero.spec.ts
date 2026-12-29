@@ -158,3 +158,28 @@ test("mobile hero fits, supports swipe and respects reduced motion without hydra
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(errors).toEqual([]);
 });
+
+test("hero links to the café's Google rating", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByTestId("home-hero").getByRole("link", { name: /5\.0 from 400\+ Google reviews/ }),
+  ).toHaveAttribute("href", /query_place_id=/);
+});
+
+test.describe("touch", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  for (const number of [2, 3]) {
+    test(`first tap on hero photo ${number} works while the slideshow is playing`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const hero = page.getByTestId("home-hero");
+      await expect(
+        hero.getByRole("region", { name: "Strawberry photo slideshow" }),
+      ).toHaveAttribute("data-playing", "true");
+      const button = hero.getByRole("button", { name: `Show photo ${number}` });
+      await button.tap();
+      await expect(button).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
+    });
+  }
+});

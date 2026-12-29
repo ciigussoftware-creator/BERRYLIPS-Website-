@@ -34,10 +34,7 @@ export default function ContactPage() {
             </a>
           ) : (
             <>
-              <p>
-                Online ordering isn’t available on this concept website. Please contact the café
-                directly to ask about current ordering options.
-              </p>
+              <p>Fancy something to take away? Give the café a call to ask about ordering.</p>
               <a className="text-link" href={site.phoneHref}>
                 <Phone size={16} />
                 Call {site.phone}
@@ -61,10 +58,6 @@ export default function ContactPage() {
           <h3>Make it a lovely visit.</h3>
           <p>
             Please call ahead to confirm opening hours, menu availability and any dietary needs.
-          </p>
-          <p className="small-copy">
-            Business contact details were supplied for this demonstration. Menus, prices, concept
-            copy and images require client approval before publication.
           </p>
           {site.socials.length > 0 && (
             <div className="contact-socials">

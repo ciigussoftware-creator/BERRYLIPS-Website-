@@ -18,20 +18,17 @@ export default function MenuPage() {
         <br />
         <em>sweet tooth.</em>
       </PageHeading>
-      <section className="container menu-page-section" aria-label="Digital sample menu">
+      <section className="container menu-page-section" aria-label="Menu">
         <div className="demo-notice">
           <span className="notice-dot" />
           <p>
-            <strong>A taste of the concept.</strong> {site.menuDisclosure}
+            <strong>Sample menu.</strong> {site.menuDisclosure}
           </p>
         </div>
         <MenuExplorer />
         <div className="menu-footnote">
-          <p>
-            Please ask the café about actual offerings, prices, ingredients and allergens. No orders
-            are accepted on this concept site.
-          </p>
-          <a href={site.phoneHref}>Questions? {site.phone}</a>
+          <p>Something you’d like to know? The café is happy to help.</p>
+          <a href={site.phoneHref}>Call {site.phone}</a>
         </div>
       </section>
     </>
